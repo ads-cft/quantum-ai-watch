@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A surface code of distance d promises to correct every set of up to t = (d−1)/2 faults, and that promise is what makes its logical error rate fall rapidly as hardware improves.">
+    <title>Certifying that neural decoders keep the surface code&#39;s promise | Quantum &amp; AI Watch</title>
+    <link rel="stylesheet" href="/quantum-ai-watch/assets/css/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="site-shell">
+      <header class="masthead masthead--minimal">
+        <div class="masthead-top">
+          <div class="identity">
+            <a class="wordmark" href="/quantum-ai-watch/" aria-label="Quantum &amp; AI Watch"><span aria-hidden="true"><span class="wordmark-q">Q</span>uantum &amp; <span class="wordmark-ai">AI</span> Watch</span></a>
+            
+          </div>
+          
+        </div>
+        
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <article class="issue">
+  <header class="issue-header">
+    <time class="issue-date" datetime="2026-12-19">December 19, 2026</time>
+    
+    <h1>Certifying that neural decoders keep the surface code&#39;s promise</h1>
+    <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.11630">Rahman &amp; Arafat, arXiv:2612.11630</a></p>
+  </header>
+
+  <div class="feature-body">
+    <p>A surface code of distance d promises to correct every set of up to t = (d−1)/2 faults, and that promise is what makes its logical error rate fall rapidly as hardware improves. Neural decoders are now more accurate than the classical matching baseline on average, but they are judged only by average logical error rates, which cannot reveal whether the network actually keeps that worst-case guarantee. Rahman and Arafat checked directly: they enumerated every set of one and two faults under circuit-level noise and ran each one through decoders in their released form.</p>
+<p>The released networks reveal the problem. The graph-neural-network decoders developed in earlier work by Lange et al. fail on 27 of 1.4 million fault pairs at distance 5 and on 8 of 18.1 million at distance 7; NVIDIA's pre-decoders fail on hundreds of pairs at distance 5. The best of seven adversarial searches recovered only 81% of the failing pairs, showing why searching for failures cannot certify their absence. To address this limitation, Rahman and Arafat introduce certified training: they fine-tune the existing networks on every failing fault set alongside fresh samples from the original noise model, repeat the exhaustive enumeration, and stop only when no failures remain. This eliminated all pair failures in 5 of 5 training runs at distance 5 and 3 of 3 at distance 7, whereas conventional fine-tuning on the same data left dozens of failures in every run.</p>
+<p>For decoders that cannot be retrained, a lookup guard answering from a table of every syndrome a small fault set could produce restores the guarantee for any decoder, with a proof. At distance 7 the released network plus the guard reaches half the logical error rate of minimum-weight matching at a physical error rate of 2×10⁻⁴. The stakes are forward-looking — the crossover sits roughly four times below the noise of today's hardware — and the evidence is simulation in a two-author preprint, not an experiment.</p>
+
+  </div>
+
+  <section class="related-research" aria-labelledby="related-research-title">
+    <h2 id="related-research-title">Related research</h2>
+    <ul>
+      
+        <li><a href="https://arxiv.org/abs/2307.01241">Lange et al., &quot;Data-driven decoding of quantum error correcting codes using graph neural networks&quot;</a></li>
+      
+        <li><a href="https://www.nature.com/articles/s41586-024-08148-8">Bausch et al., &quot;Learning high-accuracy error decoding for quantum processors&quot;</a></li>
+      
+    </ul>
+  </section>
+
+  <section class="briefs" aria-labelledby="briefs-title">
+    <h2 class="section-kicker" id="briefs-title">Also this week</h2>
+    
+      <article class="brief">
+        <h3>AI configuration recovery sharpens quantum chemistry on real hardware</h3>
+        <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.18880">Born et al., arXiv:2612.18880</a></p>
+        <p class="brief-text">Sample-based quantum diagonalization (SQD) blends quantum-generated samples with classical diagonalization for strongly correlated molecules, but noisy quantum samples must be cleaned up before the electronic configurations are usable. The authors train AI methods to reconstruct those configurations from noisy samples, and test them at an unprecedented scale: 760 molecules across 16 chemical families, 1.14 million quantum circuits and 224 hours of execution on an IBM Heron r3 processor. The AI-driven recovery&#39;s advantage grows with system size, roughly doubling sampling efficiency over prior configuration-recovery approaches for selected molecules, and it lowers variational fragment energies on a 303-atom miniprotein by up to 50 millihartree.</p>
+      </article>
+    
+      <article class="brief">
+        <h3>An interpretable autoencoder finds a regime standard diagnostics miss</h3>
+        <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.18565">de Schoulepnikoff et al., arXiv:2612.18565</a></p>
+        <p class="brief-text">Time-resolved measurements from quantum simulators now reach regimes classical methods struggle to model, but extracting useful observables from the raw stochastic data remains an open problem. The authors build a variational autoencoder that compresses an entire measurement time series into a few latent variables, with a decoder that can generate samples beyond the training window. Applied to a periodically driven Rydberg-atom chain, the model resolves the known frozen, thermalizing and many-body-scarred regimes without supervision — and, notably, discovers an extra regime of slow, high-quality scars that time-averaged observables had missed. The result is a proof of concept that interpretable representation learning can surface new dynamical phenomena directly from measurement data.</p>
+      </article>
+    
+      <article class="brief">
+        <h3>Quantum memory breaks a classical bound for long-context models</h3>
+        <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.16703">Wang et al., arXiv:2612.16703</a></p>
+        <p class="brief-text">Long-context language models are limited by how much history a fixed memory can hold. This paper encodes relational information from history into quantum states whose retrieval depends on the query, and shows on the Quantinuum System Model H2 trapped-ion processor that the scheme beats a rigorously derived accuracy ceiling for any classical memory of the same capacity — reaching 0.965 single-shot accuracy for 64-relational contexts and 0.882 for 128. A frozen language model can turn this quantum readout directly into natural-language answers, a proof of concept rather than a full model demonstration. Scaling to 12 qubits stored context of over 100,000 tokens; the projection that a few dozen logical qubits could hold millions of tokens rests on error-corrected extrapolation, not a current demonstration.</p>
+      </article>
+    
+  </section>
+</article>
+
+      </main>
+
+      
+        <footer class="site-footer">
+          <div class="footer-identity">
+            <a class="footer-name" href="/quantum-ai-watch/">Quantum &amp; AI Watch</a>
+            <p>Exploring the frontier where quantum computing and AI meet.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="/quantum-ai-watch/">Latest</a>
+            <a href="/quantum-ai-watch/archive/">Archive</a>
+            <a href="/quantum-ai-watch/about/">About</a>
+          </nav>
+        </footer>
+      
+    </div>
+  </body>
+</html>
