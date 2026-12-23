@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Forecasting how a many-qubit system will evolve usually means knowing its Hamiltonian and simulating it.">
+    <title>Forecasting quantum dynamics without being told the Hamiltonian | Quantum &amp; AI Watch</title>
+    <link rel="stylesheet" href="/quantum-ai-watch/assets/css/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="site-shell">
+      <header class="masthead masthead--minimal">
+        <div class="masthead-top">
+          <div class="identity">
+            <a class="wordmark" href="/quantum-ai-watch/" aria-label="Quantum &amp; AI Watch"><span aria-hidden="true"><span class="wordmark-q">Q</span>uantum &amp; <span class="wordmark-ai">AI</span> Watch</span></a>
+            
+          </div>
+          
+        </div>
+        
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <article class="issue">
+  <header class="issue-header">
+    <time class="issue-date" datetime="2026-12-23">December 23, 2026</time>
+    
+    <h1>Forecasting quantum dynamics without being told the Hamiltonian</h1>
+    <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.37092">Pecilli &amp; Rosati, arXiv:2612.37092</a></p>
+  </header>
+
+  <div class="feature-body">
+    <p>Forecasting how a many-qubit system will evolve usually means knowing its Hamiltonian and simulating it. A data-driven alternative skips the Hamiltonian and treats the measured observables as a time series to be predicted. In the cases studied so far, that task looked almost too simple: a previous study by Perciavalle et al. found that, for one fixed chaotic chain, a plain linear map matches or beats a transformer. The reason is that every expectation value is a sum of oscillations at fixed Bohr frequencies, so it obeys a linear recurrence whose coefficients are set by the spectrum of that one Hamiltonian.</p>
+<p>Pecilli and Rosati ask what happens when the Hamiltonian is not fixed — when the couplings, connectivity and even the family of the model change from one system to the next and are never given. Their model, the Hamiltonian-blind in-context propagator (HaBICoP), is a transformer that reads only a short window of one- and two-qubit expectation values and must infer from that context whatever it needs to predict the future. It alternates attention across qubits and along time, then assembles a norm-preserving linear generator — built to be skew-symmetric, like the dynamics of a closed quantum system — and propagates a learned latent state. On ten-qubit transverse-field Ising models on random graphs with couplings never seen in training, HaBICoP keeps single-qubit predictions within 50% relative error for 12 to 42 time steps depending on the setting, where dynamic mode decomposition (DMD), a linear predictor fitted to the same context, manages only 4 to 5. A single model trained across six Hamiltonian families beats DMD on all of them without being told which family it is facing, and the same architecture forecasts open systems with unknown dissipation rates.</p>
+<p>The harder target, two-qubit correlators, defeats every forecaster: none predicts them point by point for more than a few steps. Pecilli and Rosati argue the obstacle is not identifying the Hamiltonian but reconstructing the hidden quantum state, whose influence spreads through ever-higher correlators as time passes. The evidence is numerical — ten-qubit systems evolved exactly, with no shot noise — not a hardware demonstration. Still, the conclusion is concrete: once a system's Hamiltonian is allowed to change, the simplicity that made linear forecasting enough disappears, and an in-context transformer is what survives the shift.</p>
+
+  </div>
+
+  <section class="related-research" aria-labelledby="related-research-title">
+    <h2 id="related-research-title">Related research</h2>
+    <ul>
+      
+        <li><a href="https://arxiv.org/abs/2610.10697">Perciavalle et al., &quot;The surprising simplicity of forecasting quantum chaotic many-body dynamics&quot;</a></li>
+      
+        <li><a href="https://arxiv.org/abs/2605.05299">Qi, Earls &amp; Peng, &quot;Universal neural propagator: learning time evolution in many-body quantum systems&quot;</a></li>
+      
+        <li><a href="https://arxiv.org/abs/2611.27871">Wang &amp; Kyriienko, &quot;World models for learning quantum many-body dynamics&quot;</a></li>
+      
+    </ul>
+  </section>
+
+  <section class="briefs" aria-labelledby="briefs-title">
+    <h2 class="section-kicker" id="briefs-title">Also this week</h2>
+    
+      <article class="brief">
+        <h3>A benchmark asks what AI agents can actually do in a quantum lab</h3>
+        <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.34082">Zhou et al., arXiv:2612.34082</a></p>
+        <p class="brief-text">RealQ-Bench tests AI agents on 20 quantum laboratory workflows spanning eight task families, from mapping circuits onto a grid of qubits to estimating excitation energies from spectra, with executable verifiers that check answers against mathematical constraints and physical tolerances. Across 14 model-harness configurations and 308 scored runs, the mean overall score is 0.3109. The leading configuration, GPT-6.3 Astra with Codex, scores 0.5869 and earns full credit on all four compilation tasks, yet ranks 13th on pulse calibration from archived scans, and on the three physical-inference tasks even the best setup averages only 0.2393 — evidence that circuit-design skill and measurement interpretation do not travel together.</p>
+      </article>
+    
+      <article class="brief">
+        <h3>A compact neural pre-decoder verifies itself before committing</h3>
+        <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.34430">Bao et al., arXiv:2612.34430</a></p>
+        <p class="brief-text">Bao and colleagues split quantum error-correction decoding in two. A compact message-passing network of roughly 170,000 parameters estimates fault posteriors on the circuit-level detector error model, then a commit-or-defer rule commits a candidate only when it leaves zero syndrome residual; rare hard shots are handed to a classical decoder such as BP-OSD or MWPM. Across 20 benchmark configurations spanning bivariate bicycle, quantum Tanner, rotated surface and triangular colour codes, this lowers the logical error rate in every setting at a physical error rate of 0.002 — by up to 48.5% — while removing 90.4% to 99.8% of backend calls, and it beats transformer decoders with far fewer training samples.</p>
+      </article>
+    
+      <article class="brief">
+        <h3>Trained IQP Born machines turn out to be classically sampleable</h3>
+        <p class="source-link">Paper: <a href="https://arxiv.org/abs/2612.25784">Xu et al., arXiv:2612.25784</a></p>
+        <p class="brief-text">IQP-circuit Born machines now reach a thousand qubits on the premise that quantum hardware is needed to sample from the trained circuit. Xu and colleagues challenge that premise: for circuits with one- and two-body gates they give a closed-form classical sampler that reads only the trained parameters and needs no data or training. It reproduces every low-order parity moment and matches the circuit&#39;s few-qubit marginals up to a total-variation correction of order k²/n, so any objective that depends on low-weight marginals is reproduced. On four public models with 484 to 1000 qubits the sampler reaches MMD² between 10⁻⁷ and 4×10⁻⁶, leaving only a global parity to tell the two apart.</p>
+      </article>
+    
+  </section>
+</article>
+
+      </main>
+
+      
+        <footer class="site-footer">
+          <div class="footer-identity">
+            <a class="footer-name" href="/quantum-ai-watch/">Quantum &amp; AI Watch</a>
+            <p>Exploring the frontier where quantum computing and AI meet.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="/quantum-ai-watch/">Latest</a>
+            <a href="/quantum-ai-watch/archive/">Archive</a>
+            <a href="/quantum-ai-watch/about/">About</a>
+          </nav>
+        </footer>
+      
+    </div>
+  </body>
+</html>
